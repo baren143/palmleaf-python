@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Palmleaf Python</title>
+<meta name="description" content="Write and run Python on your phone, offline.">
+<meta name="theme-color" content="#14201e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Palmleaf">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app">
+  <header id="bar">
+    <div id="tabs" role="tablist" aria-label="Open files"></div>
+    <button id="more" class="ib" aria-label="All commands"></button>
+    <button id="run"><span class="ic"></span><span class="tx">Run</span></button>
+  </header>
+  <nav id="nav" aria-label="Sections"></nav>
+  <aside id="side" hidden></aside>
+  <main id="main">
+    <div id="editor"></div>
+    <div id="empty" hidden><p>No file is open.</p><button class="btn" id="emptyNew">New file</button></div>
+    <div id="viewer" hidden></div>
+  </main>
+  <section id="out" hidden aria-label="Output">
+    <div id="grip" aria-hidden="true"></div>
+    <div class="outbar"><strong id="outTitle">Output</strong><span id="outState"></span>
+      <button class="ib" id="outClear" aria-label="Clear output"></button><button class="ib" id="outMax" aria-label="Expand output"></button><button class="ib" id="outClose" aria-label="Close output"></button></div>
+    <div id="log" role="log" tabindex="0"></div>
+    <form id="con" autocomplete="off"><span aria-hidden="true">&gt;&gt;&gt;</span><input id="conIn" aria-label="Python console" placeholder="Try a line of Python" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send"><button class="ib" aria-label="Send"></button></form>
+  </section>
+  <div id="keys" role="toolbar" aria-label="Code keys" hidden></div>
+  <footer id="status"><button id="stProb"></button><span id="stPy"></span><span id="stPos"></span></footer>
+</div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<dialog id="dlg"></dialog>
+<dialog id="pal"></dialog>
+<input type="file" id="pick" multiple hidden>
+<script type="module" src="app.js"></script>
+</body>
+</html>
