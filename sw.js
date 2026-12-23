@@ -1,4 +1,4 @@
-const V = 'd3409b7789', SHELL = 'palmleaf-' + V, PY = 'palmleaf-py', LIB = 'palmleaf-lib', FILES = ["./","app.js","worker.js","app.css","manifest.webmanifest","fonts/jb.woff2","fonts/is.woff2","icons/icon-192.png","icons/apple-180.png"], PYV = '314.0.8';
+const V = '4c3a15e244', SHELL = 'palmleaf-' + V, PY = 'palmleaf-py', LIB = 'palmleaf-lib', FILES = ["./","app.js","worker.js","app.css","manifest.webmanifest","fonts/jb.woff2","fonts/is.woff2","icons/icon-192.png","icons/apple-180.png"], PYV = '314.0.8';
 self.addEventListener('install', e => e.waitUntil(caches.open(SHELL).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil((async () => {
   for (const k of await caches.keys()) if (k.startsWith('palmleaf-') && ![SHELL, PY, LIB].includes(k)) await caches.delete(k);
@@ -17,6 +17,7 @@ self.addEventListener('fetch', e => {
   if (q.method !== 'GET') return;
   if (u.origin === scope.origin && u.pathname.startsWith(scope.pathname)) {
     const rel = u.pathname.slice(scope.pathname.length);
+    if (q.mode === 'navigate' && rel && rel !== 'index.html') return;
     if (rel.startsWith('py/')) return e.respondWith(keep(PY, scope.href + rel + '?pv=' + PYV, q).then(iso));
     return e.respondWith((async () => iso((await (await caches.open(SHELL)).match(q.mode === 'navigate' ? './' : q, { ignoreSearch: true })) || await fetch(q)))());
   }
