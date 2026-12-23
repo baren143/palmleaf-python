@@ -6,12 +6,12 @@
 @font-face{font-family:"IS";src:url(fonts/is.woff2) format("woff2");font-weight:400 700;font-display:swap}
 *{box-sizing:border-box}body{margin:0;font:17px/1.55 "IS",system-ui,sans-serif;color:#17231f;background:#fbfdfc}a{color:#0f6b57}
 header{background:#0f6b57;color:#fff}.in{max-width:900px;margin:0 auto;padding:36px 20px}
-.top{display:grid;gap:32px;align-items:end}.top img.s{width:min(250px,70%);border-radius:18px 18px 0 0;border:7px solid #0a2b24;border-bottom:0;display:block;margin:0 auto -36px}
+.top{display:grid;gap:32px;align-items:end}.top img.s{height:auto;width:min(250px,70%);border-radius:18px 18px 0 0;border:7px solid #0a2b24;border-bottom:0;display:block;margin:0 auto -36px;max-height:400px;object-fit:cover;object-position:top}
 h1{font-size:clamp(34px,8vw,52px);line-height:1.08;letter-spacing:-.02em;margin:14px 0 12px;color:#fff4d2;text-wrap:balance}header p{margin:0 0 20px;font-size:19px;max-width:32ch}
 .btn{display:inline-flex;align-items:center;min-height:52px;padding:0 22px;border-radius:10px;background:#f3c451;color:#221800;font-weight:700;text-decoration:none}.btn.alt{background:#0f6b57;color:#fff}
 :focus-visible{outline:3px solid #e8b23a;outline-offset:3px}header small{display:block;margin-top:12px;color:#d6ebe3;font-size:15px}
-h2{font-size:25px;line-height:1.2;margin:0 0 10px}section+section{margin-top:40px}ol{padding-left:24px;margin:0 0 18px}li{margin:7px 0}.n{color:#51645d;font-size:15px}code{font-size:13px;overflow-wrap:anywhere}
-@media(min-width:720px){.top{grid-template-columns:1fr 270px}.top img.s{width:250px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:48px}.cols section{margin:0}}
+h2{font-size:25px;line-height:1.2;margin:0 0 10px}section+section,.cols+section{margin-top:40px}ol{padding-left:24px;margin:0 0 18px}li{margin:7px 0}.n{color:#51645d;font-size:15px}code{font-size:13px;overflow-wrap:anywhere}
+@media(min-width:720px){.top{grid-template-columns:1fr 270px}.top img.s{width:250px;max-height:400px;object-fit:cover;object-position:top}.cols{display:grid;grid-template-columns:1fr 1fr;gap:48px}.cols section{margin:0}}
 @media(prefers-color-scheme:dark){body{background:#14201e;color:#e2ebe6}main a:not(.btn){color:#e8b23a}.n{color:#9db1aa}}
 </style></head><body>
 <header><div class="in top"><div><img src="icons/icon-192.png" width="64" height="64" alt="" style="border-radius:14px"><h1>Write Python on your phone</h1><p>Palmleaf runs your code on the phone itself, even offline. Free, with no ads and no account.</p>
